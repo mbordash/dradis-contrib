@@ -51,6 +51,16 @@ inside it, what secret it needs (a `RAPTOR_<NAME>` key the operator sets
 themselves), and what a quiet or stale feed looks like. Never put a key in the
 script, the manifest or the README. See `raptors/README.md`.
 
+After merge, a maintainer publishes the raptor, signed, to the raptor registry
+at `https://dradis.live/api/raptors/`, and it appears in the Community card of
+every DRADIS 2.0 Build a Raptor page: operators see its host, secret name and
+cadence in the listing, review the script, and confirm its requests before it
+is saved. The signature covers the host, the path allowlist, the secret's name
+and header, the poll floor and the daily cap, so a published raptor cannot be
+altered to call anywhere else. New versions work as for vipers: change the
+files in place, open a pull request, the maintainer picks the version number,
+and operators who installed an earlier version see an Update button.
+
 ## Run the checks yourself
 
 CI runs the same check DRADIS runs before saving a script. Locally, from a

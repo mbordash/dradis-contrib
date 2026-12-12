@@ -14,12 +14,13 @@ raptors/<publisher>/<name>/
   README.md       what it publishes, from where, what it needs, what to watch
 ```
 
-How an operator uses one today: open the folder, import `manifest.json` and
-`script.rhai` on their Build a Raptor page (Export from a DRADIS produces the
-same two files as one bundle), read the network summary it shows (host, paths,
-cadence, secret name), confirm, and set the secret it names. Raptors are not
-yet published to the signed community registry; that follows when a community
-viper consumes one.
+How an operator uses one: open **Build a Raptor** in DRADIS 2.0, press
+**Browse community raptors** in the Community card, read the entry (host,
+secret name, cadence and fields are listed), press **Review**, read the script
+and the network summary, confirm, and set the secret it names from the Health
+tab. Every raptor merged here is published by a maintainer, signed, to
+`https://dradis.live/api/raptors/`; the engine checks the signature and the
+signed index before it shows the review, and refuses a withdrawn version.
 
 Rules that the engine enforces and CI checks: one HTTPS host, a path
 allowlist, GET only, a poll floor of 30 seconds and a daily cap of at most

@@ -6,7 +6,7 @@ International).
 
 That means **vipers**, trading strategies written as small, sandboxed
 scripts, and since DRADIS 2.0 **raptors**, signal sources written the same way
-(imported from this repository by file for now; see `raptors/README.md`). Every viper merged here is published, signed, to the community
+(published to their own signed registry at [dradis.live/api/raptors](https://dradis.live/api/raptors/index.json) and installed from the Community card of Build a Raptor; see `raptors/README.md`). Every viper merged here is published, signed, to the community
 registry at [dradis.live/vipers](https://dradis.live/vipers), where any DRADIS
 operator can browse it and import it from the Control Tower (Build a Viper →
 Community). An imported viper always arrives switched off and on paper.
