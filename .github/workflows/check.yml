@@ -1,10 +1,11 @@
-name: Check vipers
+name: Check vipers and raptors
 
 # Runs on every pull request and push to main. Read-only: it uses no secrets
 # and never signs or publishes anything. Signing happens offline, by a
 # maintainer, after merge.
 #
-# 1. Ownership: a pull request may only touch vipers/<its author>/..., unless
+# 1. Ownership: a pull request may only touch vipers/<its author>/... and
+#    raptors/<its author>/..., unless
 #    the author is a maintainer.
 # 2. Spelling: American spelling in vipers/ (the published pages read as one).
 # 3. The DRADIS save checks, via the `viper-registry check` command built from
@@ -45,9 +46,9 @@ jobs:
           if echo " $MAINTAINERS " | grep -q " $author "; then
             echo "$author is a maintainer"; exit 0
           fi
-          bad=$(git diff --name-only "$BASE"...HEAD | grep -v "^vipers/$author/" || true)
+          bad=$(git diff --name-only "$BASE"...HEAD | grep -v -e "^vipers/$author/" -e "^raptors/$author/" || true)
           if [ -n "$bad" ]; then
-            echo "::error::A pull request from $author may only change vipers/$author/. Also changed:"
+            echo "::error::A pull request from $author may only change vipers/$author/ and raptors/$author/. Also changed:"
             echo "$bad"
             exit 1
           fi
@@ -55,7 +56,7 @@ jobs:
       - name: Spelling
         working-directory: contrib
         run: |
-          if grep -rniEw 'favour[a-z]*|behaviour[a-z]*|colour[a-z]*|cancelled|cancelling|analyse[ds]?|optimis[a-z]*|licence[ds]?|honour[a-z]*|centre[sd]?|neighbour[a-z]*' vipers/; then
+          if grep -rniEw 'favour[a-z]*|behaviour[a-z]*|colour[a-z]*|cancelled|cancelling|analyse[ds]?|optimis[a-z]*|licence[ds]?|honour[a-z]*|centre[sd]?|neighbour[a-z]*' vipers/ raptors/; then
             echo "::error::Use American spelling (favor, behavior, canceled, analyze, optimize, license)."
             exit 1
           fi
@@ -83,3 +84,9 @@ jobs:
           dirs=$(find contrib/vipers -mindepth 2 -maxdepth 2 -type d | sort)
           if [ -z "$dirs" ]; then echo "no vipers"; exit 0; fi
           dradis/target/debug/viper-registry check $dirs
+
+      - name: DRADIS raptor checks
+        run: |
+          dirs=$(find contrib/raptors -mindepth 2 -maxdepth 2 -type d | sort)
+          if [ -z "$dirs" ]; then echo "no raptors"; exit 0; fi
+          dradis/target/debug/viper-registry check-raptor $dirs

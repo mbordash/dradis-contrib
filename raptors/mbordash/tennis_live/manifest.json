@@ -1,0 +1,85 @@
+{
+  "name": "tennis_live",
+  "display_name": "Tennis Live Score",
+  "description": "Live tennis event state from livetennisapi.com: one tracked match's sets, games, serving side and a derived break-point flag. Observe-only; no viper trades on it yet.",
+  "host": "api.livetennisapi.com",
+  "scheme": "https",
+  "secret": {
+    "name": "RAPTOR_LIVETENNIS_KEY",
+    "header": "authorization",
+    "scheme": "Bearer"
+  },
+  "paths": [
+    "/api/public/v1/matches"
+  ],
+  "poll_secs": {
+    "default": 900,
+    "min": 60
+  },
+  "daily_request_cap": 96,
+  "max_response_bytes": 262144,
+  "fields": {
+    "num_live": {
+      "type": "int",
+      "description": "live matches in the sample; 0 is a quiet hour, not a fault"
+    },
+    "sets_1": {
+      "type": "int",
+      "description": "sets won by player 1 in the tracked match"
+    },
+    "sets_2": {
+      "type": "int",
+      "description": "sets won by player 2"
+    },
+    "games_1": {
+      "type": "int",
+      "description": "games won by player 1 in the current set"
+    },
+    "games_2": {
+      "type": "int",
+      "description": "games won by player 2 in the current set"
+    },
+    "server": {
+      "type": "int",
+      "description": "serving side, 1 or 2; 0 unknown"
+    },
+    "break_point": {
+      "type": "bool",
+      "description": "the receiver holds a break point (never in a tiebreak)"
+    },
+    "is_tiebreak": {
+      "type": "bool",
+      "description": "the current game is a tiebreak"
+    },
+    "score_age_secs": {
+      "type": "int",
+      "description": "age of the score's own timestamp; -1 unknown"
+    },
+    "match_label": {
+      "type": "string",
+      "description": "\"A vs B\""
+    },
+    "tournament": {
+      "type": "string"
+    },
+    "tour": {
+      "type": "string",
+      "description": "atp, wta, challenger, itf, juniors"
+    },
+    "points": {
+      "type": "string",
+      "description": "in-game points, e.g. 30-40"
+    },
+    "score_at": {
+      "type": "string",
+      "description": "the score's timestamp as the feed gave it"
+    }
+  },
+  "params": {
+    "tour": {
+      "type": "string",
+      "default": "",
+      "description": "atp, wta, challenger, itf, juniors, or blank for all tours"
+    }
+  }
+}

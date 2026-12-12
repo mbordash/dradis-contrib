@@ -4,8 +4,9 @@ Community contributions to [DRADIS](https://github.com/mbordash/DRADIS), the
 trading engine for prediction markets (Kalshi, Polymarket US, Polymarket
 International).
 
-Today that means **vipers**: trading strategies written as small, sandboxed
-scripts. Every viper merged here is published, signed, to the community
+That means **vipers**, trading strategies written as small, sandboxed
+scripts, and since DRADIS 2.0 **raptors**, signal sources written the same way
+(imported from this repository by file for now; see `raptors/README.md`). Every viper merged here is published, signed, to the community
 registry at [dradis.live/vipers](https://dradis.live/vipers), where any DRADIS
 operator can browse it and import it from the Control Tower (Build a Viper →
 Community). An imported viper always arrives switched off and on paper.
@@ -15,7 +16,10 @@ vipers/<publisher>/<name>/
   manifest.json   name, parameters with defaults and ranges, market classes, venues
   script.rhai     the strategy: fn entry(ctx) and fn exit(ctx, pos)
   README.md       what it does, why, and what to watch
-raptors/          signal sources (not open yet; see raptors/README.md)
+raptors/<publisher>/<name>/
+  manifest.json   host, paths, poll interval and cap, secret name, declared fields
+  script.rhai     the signal source: fn request(ctx) and fn parse(ctx, body)
+  README.md       what it publishes, from where, what it needs (see raptors/README.md)
 ```
 
 ## How a viper gets published

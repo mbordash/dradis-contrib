@@ -40,6 +40,17 @@ Change the files in place and open a pull request saying what changed. The
 maintainer picks the version number when publishing (MAJOR.MINOR.PATCH).
 Operators who imported an earlier version see an update offer with a diff.
 
+## Contributing a raptor
+
+A raptor follows the same shape under `raptors/<your login>/<name>/` with
+`manifest.json`, `script.rhai` and `README.md`, written and tested under Build
+a Raptor in your DRADIS (2.0 or later) and exported from there. The README
+says what the raptor publishes, which provider it polls, what the provider's
+free tier allows and how the manifest's poll interval and daily cap stay
+inside it, what secret it needs (a `RAPTOR_<NAME>` key the operator sets
+themselves), and what a quiet or stale feed looks like. Never put a key in the
+script, the manifest or the README. See `raptors/README.md`.
+
 ## Run the checks yourself
 
 CI runs the same check DRADIS runs before saving a script. Locally, from a
@@ -49,6 +60,8 @@ says):
 ```
 cargo run --no-default-features --features kalshi,registry-tool \
   --bin viper-registry -- check ../dradis-contrib/vipers/<login>/<name>
+cargo run --no-default-features --features kalshi,registry-tool \
+  --bin viper-registry -- check-raptor ../dradis-contrib/raptors/<login>/<name>
 ```
 
 ## Rules
