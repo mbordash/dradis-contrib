@@ -28,7 +28,7 @@ sample stale, and vipers read `()` for the raptor until a fresh one arrives.
 ## What it needs
 
 - A Live Tennis API key, set in DRADIS as `RAPTOR_LIVETENNIS_KEY` (from the
-  raptor's Health tab or Setup's Raptor Secrets panel). The free tier allows
+  raptor's Settings tab or Setup's Raptor Secrets panel). The free tier allows
   100 requests a day; the default poll of 900 seconds with a cap of 96 stays
   inside it. Do not run two raptors on one free key.
 - Optional parameter `tour`: `atp`, `wta`, `challenger`, `itf`, `juniors`,

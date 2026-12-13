@@ -17,8 +17,8 @@ raptors/<publisher>/<name>/
 How an operator uses one: open **Build a Raptor** in DRADIS 2.0, press
 **Browse community raptors** in the Community card, read the entry (host,
 secret name, cadence and fields are listed), press **Review**, read the script
-and the network summary, confirm, and set the secret it names from the Health
-tab. Every raptor merged here is published by a maintainer, signed, to
+and the network summary, confirm, and set the secret it names from the raptor's
+Settings tab. Every raptor merged here is published by a maintainer, signed, to
 `https://dradis.live/api/raptors/`; the engine checks the signature and the
 signed index before it shows the review, and refuses a withdrawn version.
 
