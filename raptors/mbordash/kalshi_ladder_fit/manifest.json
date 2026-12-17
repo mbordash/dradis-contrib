@@ -1,0 +1,51 @@
+{
+  "name": "kalshi_ladder_fit",
+  "display_name": "Kalshi Hourly Ladder Fit",
+  "description": "The current hour's Kalshi 'above' strike ladder (KXBTCD by default, or any hourly 'above' series such as KXETHD) reduced to a probit fit: the price the ladder centers on and its implied one-sigma move to the close. Public market data, no key.",
+  "host": "api.elections.kalshi.com",
+  "scheme": "https",
+  "paths": [
+    "/trade-api/v2/markets"
+  ],
+  "poll_secs": {
+    "default": 60,
+    "min": 30
+  },
+  "daily_request_cap": 1440,
+  "max_response_bytes": 1048576,
+  "fields": {
+    "center": {
+      "type": "decimal",
+      "description": "price where the ladder reads 50% (USD)"
+    },
+    "sigma": {
+      "type": "decimal",
+      "description": "ladder-implied one-sigma move to the close (USD)"
+    },
+    "n_fit": {
+      "type": "int",
+      "description": "strikes used in the fit (two-sided quote, spread <= 0.10, mid 0.03-0.97)"
+    },
+    "close_secs": {
+      "type": "int",
+      "description": "the event's close, Unix seconds"
+    },
+    "event": {
+      "type": "string",
+      "description": "the event ticker fitted"
+    },
+    "max_resid_z": {
+      "type": "decimal",
+      "description": "largest gap between the fitted line and a strike's own z (probit units); secondary diagnostic"
+    }
+  },
+  "params": {
+    "series": {
+      "type": "string",
+      "default": "KXBTCD",
+      "min": null,
+      "max": null,
+      "description": "Kalshi hourly 'above' series, e.g. KXBTCD (BTC) or KXETHD (ETH)"
+    }
+  }
+}
