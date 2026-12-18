@@ -1,0 +1,98 @@
+{
+  "name": "late_favorite_watch",
+  "display_name": "Late Favorite (Watched Ladder)",
+  "description": "Late Favorite on the 15-minute market, with its volatility read live from the hourly strike ladder the engine watches for it (manifest watch, ctx.watch). An example of a viper that reads one set of markets and trades another, on any venue that lists the ladder, with no raptor to install. Paper first.",
+  "classes": [
+    "crypto"
+  ],
+  "venues": [],
+  "max_exposure_usdc": "5",
+  "api_version": 2,
+  "params": {
+    "basis": {
+      "type": "decimal",
+      "default": 0,
+      "min": "-200",
+      "max": "200",
+      "description": "Dollars the price feed reads above the settlement index (measure it for your venue and coin)."
+    },
+    "contracts": {
+      "type": "int",
+      "default": 5,
+      "min": "1",
+      "max": "100",
+      "description": "Contracts per entry."
+    },
+    "fair_cap": {
+      "type": "decimal",
+      "default": 0.95,
+      "min": "0.6",
+      "max": "0.999",
+      "description": "Highest probability the model may claim."
+    },
+    "max_price": {
+      "type": "decimal",
+      "default": 0.9,
+      "min": "0.01",
+      "max": "0.99",
+      "description": "Highest ask to buy."
+    },
+    "min_edge": {
+      "type": "decimal",
+      "default": 0.04,
+      "min": "0",
+      "max": "0.5",
+      "description": "Fair minus ask minus taker fee required."
+    },
+    "min_fair": {
+      "type": "decimal",
+      "default": 0.6,
+      "min": "0.5",
+      "max": "0.99",
+      "description": "Only buy a side rated at least this likely."
+    },
+    "min_secs": {
+      "type": "int",
+      "default": 60,
+      "min": "15",
+      "max": "600",
+      "description": "Stop entering this many seconds before the 15-minute close; near the close the market knows more than the price feed."
+    },
+    "window_secs": {
+      "type": "int",
+      "default": 420,
+      "min": "60",
+      "max": "900",
+      "description": "Enter only in this many final seconds of the 15-minute market."
+    },
+    "sigma_mult": {
+      "type": "decimal",
+      "default": 1.0,
+      "min": "0.5",
+      "max": "3",
+      "description": "Multiply the ladder's implied move by this (above 1 = more cautious; crypto's tails are fat)."
+    },
+    "max_book_age_ms": {
+      "type": "int",
+      "default": 30000,
+      "min": "1000",
+      "max": "300000",
+      "description": "Hold if any ladder strike near the money has a book older than this (a quiet book and a dropped feed look the same)."
+    },
+    "max_resid_z": {
+      "type": "decimal",
+      "default": 0.15,
+      "min": "0.01",
+      "max": "1",
+      "description": "Hold if the fit misses the ladder's own prices by more than this (a skewed ladder's sigma is not one number)."
+    }
+  },
+  "market": "ultra_short",
+  "watch": [
+    {
+      "name": "ladder",
+      "kind": "strike_ladder",
+      "near_money": 12
+    }
+  ]
+}
