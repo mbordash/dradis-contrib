@@ -1,0 +1,91 @@
+{
+  "name": "ladder_range",
+  "display_name": "Ladder Range (Basket)",
+  "description": "An example basket: buys a price range for the top of the hour out of two hourly ladder strikes (YES above the lower, NO above the upper) as one basket, when the price feed and the ladder disagree enough to clear the fees. Level from the price feed, move size from the ladder's own fit. A hypothesis to test in paper, not a known edge. Paper first.",
+  "classes": [
+    "crypto"
+  ],
+  "venues": [],
+  "max_exposure_usdc": "10",
+  "api_version": 2,
+  "params": {
+    "contracts": {
+      "type": "int",
+      "default": 5,
+      "min": "1",
+      "max": "100",
+      "description": "Contracts per leg (Polymarket International needs at least 5 whole shares)."
+    },
+    "basis": {
+      "type": "decimal",
+      "default": 0,
+      "min": "-200",
+      "max": "200",
+      "description": "Dollars the price feed reads above the settlement index (measure it for your venue and coin)."
+    },
+    "width_sigmas": {
+      "type": "decimal",
+      "default": 1.0,
+      "min": "0.25",
+      "max": "3",
+      "description": "How far each strike must sit from the price, in the ladder's implied moves to the close."
+    },
+    "sigma_mult": {
+      "type": "decimal",
+      "default": 1.0,
+      "min": "0.5",
+      "max": "3",
+      "description": "Multiply the ladder's implied move by this (above 1 = more cautious; crypto's tails are fat)."
+    },
+    "p_cap": {
+      "type": "decimal",
+      "default": 0.9,
+      "min": "0.5",
+      "max": "0.99",
+      "description": "Highest probability the model may give the range."
+    },
+    "min_edge": {
+      "type": "decimal",
+      "default": 0.04,
+      "min": "0",
+      "max": "0.5",
+      "description": "Fair value minus cost (both asks and both taker fees) required, per contract."
+    },
+    "window_secs": {
+      "type": "int",
+      "default": 1500,
+      "min": "300",
+      "max": "3300",
+      "description": "Enter only in this many final seconds before the ladder's close."
+    },
+    "min_secs": {
+      "type": "int",
+      "default": 420,
+      "min": "240",
+      "max": "1800",
+      "description": "Stop entering this many seconds before the close: room for both legs, a repair if one fails, and the squadron's own entry cutoff."
+    },
+    "max_book_age_ms": {
+      "type": "int",
+      "default": 30000,
+      "min": "1000",
+      "max": "300000",
+      "description": "Hold if either strike's book is older than this (a quiet book and a dropped feed look the same)."
+    },
+    "max_resid_z": {
+      "type": "decimal",
+      "default": 0.15,
+      "min": "0.01",
+      "max": "1",
+      "description": "Hold if the fit misses the ladder's own prices by more than this (a skewed ladder's move is not one number)."
+    }
+  },
+  "market": "hourly",
+  "watch": [
+    {
+      "name": "ladder",
+      "kind": "strike_ladder",
+      "near_money": 12
+    }
+  ]
+}
